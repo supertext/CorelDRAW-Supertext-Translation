@@ -281,6 +281,8 @@ Public Sub TranslationImport()
         For Each pack In packs
             n = n + 1
             lang = pack("lang"): If lang = "" Then lang = "translated" & n
+            ' The language comes from the imported file: only letters, digits, "-" and "_" go into the copy's name.
+            lang = SafeName(lang)
             dest = DocFolder(g_Doc) & "\" & BaseName(g_Doc.FileName) & "_" & lang & "." & g_Fso.GetExtensionName(g_Doc.FileName)
             If IsOpen(dest) Then
                 out = out & lang & ": skipped, close " & g_Fso.GetFileName(dest) & " first." & vbCr & vbCr
@@ -1027,6 +1029,14 @@ Private Function AskLangs(ByVal prompt As String, ByVal def As String, ByVal sin
 End Function
 
 ' Returns an array of language codes, or Null if one is invalid.
+Private Function SafeName(ByVal v As String) As String
+    Dim re As Object
+    Set re = CreateObject("VBScript.RegExp")
+    re.Pattern = "[^A-Za-z0-9_-]"
+    re.Global = True
+    SafeName = re.Replace(v, "_")
+End Function
+
 Private Function SplitLangs(ByVal v As String) As Variant
     Dim re As Object, parts() As String, out() As String, i As Long, n As Long
     v = Replace(Replace(v, ";", ","), " ", ",")
