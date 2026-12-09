@@ -59,7 +59,7 @@ The simplest route is a dedicated macro project file, `SupertextTranslation.gms`
 3. The project is saved in your user GMS folder, for example:
 
    ```
-   %APPDATA%\Corel\CorelDRAW Graphics Suite 2024\Draw\GMS\SupertextTranslation.gms
+   %APPDATA%\Corel\CorelDRAW Graphics Suite 2026\Draw\GMS\SupertextTranslation.gms
    ```
 
    The version folder name differs between releases. In the VBA editor, the project's tooltip and the **Properties** pane show the exact path.
@@ -67,7 +67,7 @@ The simplest route is a dedicated macro project file, `SupertextTranslation.gms`
 4. Copy the `.gms` file into the same folder on other machines, for example with PowerShell or Intune:
 
    ```powershell
-   $suite = "CorelDRAW Graphics Suite 2024"
+   $suite = "CorelDRAW Graphics Suite 2026"
    $dest = "$env:APPDATA\Corel\$suite\Draw\GMS"
    New-Item -ItemType Directory -Force -Path $dest | Out-Null
    Copy-Item ".\SupertextTranslation.gms" -Destination $dest -Force
