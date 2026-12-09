@@ -4,6 +4,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+- Licensed under the MIT license (`LICENSE`).
 ### Security
 
 - Import with translated copies: the language taken from the imported file goes into the copy's file name only as letters, digits, `-` and `_`, so a crafted file can't make the script write the copy into another folder.
